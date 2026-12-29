@@ -41,14 +41,14 @@ def operations():
         'inspect': op('get', 'Read one identity or unique name with its assumptions and witnesses.'),
         'compare': op('compare', 'Compare fields literally. Only a direct contrast or specialization and its witness justify a semantic distinction.',
                       fields=['interpretation', 'definition', 'examples', 'broader']),
-        'resolve': op('filter', 'Match an exact case-folded term or ID in one interpretation.',
+        'resolve': op('filter', 'Match an exact case-folded term or ID in any selected claim context.',
                       inputs={'term': 'string', 'sense': 'string'},
                       expression={'all': [
                           {'contains': [{'field': 'keys'}, {'input': 'term'}]},
-                          {'eq': [{'field': 'interpretation'}, {'input': 'sense'}]}]}),
+                          {'contains': [{'field': 'interpretations'}, {'input': 'sense'}]}]}),
         'filter': op('filter', 'Find a documented broader identity. Missing specialization stays unresolved.',
                      inputs={'parent': 'string'},
-                     expression={'eq': [{'field': 'broader'}, {'input': 'parent'}]}),
+                     expression={'contains': [{'field': 'broader'}, {'input': 'parent'}]}),
         'area': op('filter', 'Select a research area without inferring language support.',
                    inputs={'code': 'string'},
                    expression={'eq': [{'field': 'area'}, {'input': 'code'}]}),
@@ -95,6 +95,64 @@ def verify_registry(root, expected):
     require(found == expected.keys(), 'incomplete registry')
 
 
+# Only the left-hand names below can occur in canonical relation claims.
+# None means the right-hand sense retains context without gaining an edge.
+INVERSE = {'contrast': 'contrast', 'related': 'related', 'synonym': 'synonym',
+           'specializes': 'narrower', 'prerequisite': None}
+
+
+def project_sense(entity, claims, sources):
+    uid = entity['id']
+    contexts, editions = [], set()
+    links = defaultdict(list)
+    primary = None
+    for binding in entity['bindings']:
+        key, side = binding['claim'], binding['side']
+        claim = claims[key]
+        pair = parse(claim['value'].encode())
+        sense = pair[side]
+        area = pair.get(side + '_area', pair['area'])
+        identity = (sense, area, claim['scope']['edition'])
+        if primary is None:
+            primary = identity
+        require(primary == identity, 'conflicting identity, area or edition')
+        target = pair['right' if side == 'left' else 'left']['id']
+        kind = pair['relation']
+        require(kind in INVERSE, 'unsupported canonical relation')
+        direction = kind if side == 'left' else INVERSE[kind]
+        if direction:
+            links[direction, target].append(key)
+        require(uid != target or kind in ('specializes', 'prerequisite'), 'reflexive relationship')
+        editions.update(s['edition'] + ' / ' + s['locator'] for s in sources[key])
+        contexts.append(dict(binding, scope=claim['scope'], assumptions=claim['conditions'],
+                             exclusions=claim['limitations'], witness=pair['example'],
+                             relation=kind, other=target, sources=sources[key]))
+
+    # Prefer the original contrast over incidental links for presentation.
+    # Never use that preference to determine which claims apply.
+    contexts.sort(key=lambda c: (c['relation'] != 'contrast', c['relation'],
+                                 c['other'], c['claim']))
+    refs = sorted(c['claim'] for c in contexts)
+    primary_key = contexts[0]['claim']
+    sense, area, _ = primary
+    parents = sorted(target for relation, target in links if relation == 'specializes')
+    parent_refs = sorted(k for target in parents for k in links['specializes', target])
+
+    def common(field):
+        return sorted(set.intersection(*(set(c[field]) for c in contexts)))
+
+    values = dict(area=area, definition=sense['definition'], examples=[c['witness'] for c in contexts],
+                  interpretation=primary_key, interpretations=refs, editions=sorted(editions),
+                  broader=parents or None, bindings=[encode(c).decode().strip() for c in contexts],
+                  keys=sorted({x.casefold() for x in [uid, sense['label'], *sense['aliases']]}),
+                  assumptions=common('assumptions'), exclusions=common('exclusions'))
+    evidence = {'interpretation': [primary_key], 'broader': parent_refs or refs}
+    return dict(id=uid, label=sense['label'], aliases=sense['aliases'], evidence=refs,
+                links=[dict(relation=rel, id=target, evidence=keys)
+                       for (rel, target), keys in sorted(links.items())],
+                facts={k: dict(value=v, evidence=evidence.get(k, refs)) for k, v in values.items()})
+
+
 def project(root, selection):
     require(VERSION == '1.1.1', 'incompatible reader')
     claims = selections(root, selection)
@@ -107,47 +165,25 @@ def project(root, selection):
         ref, src = edge['claim'], edge['basis']
         if ref['id'] in claims and ref['revision'] == claims[ref['id']]['revision']:
             source = read(root / f"sces/records/source/{src['id']}--{src['revision']}.json")
-            sources[ref['id']].append(source['release'] + ' / ' + edge['citation']['locator'])
+            require(all(source[k] == v for k, v in src.items()), 'stale source reference')
+            sources[ref['id']].append(dict(source=src, edition=source['release'],
+                                           url=source['locator'], locator=edge['citation']['locator'],
+                                           dependency=edge['id'], revision=edge['revision']))
     rows = []
     for key, claim in claims.items():
         require(sources[key], 'missing sources')
         evidence[key] = dict(locator='sces:claim/' + key, revision=str(claim['revision']), status='supported')
     for uid, entity in sorted(entities.items()):
-        refs = [b['claim'] for b in entity['bindings']]
-        links, examples, editions = [], [], []
-        primary = None
-        broader = None
-        for binding in entity['bindings']:
-            key, side = binding['claim'], binding['side']
-            pair = parse(claims[key]['value'].encode())
-            sense = pair[side]
-            if primary is None:
-                primary, area = sense, pair['area']
-            require(primary == sense and area == pair['area'], 'conflicting identity')
-            target = pair['right' if side == 'left' else 'left']['id']
-            relation = pair['relation']
-            if relation == 'specializes':
-                if side == 'left':
-                    broader = target
-                else:
-                    relation = 'narrower'
-            links.append(dict(id=target, relation=relation, evidence=[key]))
-            examples.append(pair['example'])
-            editions.extend(sources[key])
-        facts = dict(area=area, definition=primary['definition'], examples=examples,
-                     interpretation=refs[0], editions=sorted(set(editions)), broader=broader,
-                     keys=sorted({x.casefold() for x in [uid, primary['label'], *primary['aliases']]}),
-                     assumptions=claims[refs[0]]['conditions'], exclusions=claims[refs[0]]['limitations'])
-        rows.append(dict(id=uid, label=primary['label'], aliases=primary['aliases'], links=links,
-                         evidence=refs, facts={k: dict(value=v, evidence=refs) for k, v in facts.items()}))
+        rows.append(project_sense(entity, claims, sources))
     validate_links(rows)
     ops = operations()
-    fields = {k: 'strings' if isinstance(v['value'], list) else 'string' for k, v in rows[0]['facts'].items()}
+    fields = {k: 'strings' if k == 'broader' or isinstance(v['value'], list) else 'string'
+              for k, v in rows[0]['facts'].items()}
     document = dict(contract='software-commons/1.0', dataset=selection['dataset'],
                     edition=selection['dataset_version'], source=selection['source_commit'],
                     requires=sorted({op['kind'] for op in ops.values()}),
                     schema=dict(id='cci/sense', edition=selection['schema_version'], fields=fields),
-                    rules=dict(edition='1.0.0', operations=ops), evidence=evidence, records=rows,
+                    rules=dict(edition='1.1.0', operations=ops), evidence=evidence, records=rows,
                     coverage=dict(scope=selection['scope'], limitations=selection['limitations'],
                                   exclusions={'rank': 'No preference ordering', 'compose': 'No program synthesis'}))
     Engine(document)

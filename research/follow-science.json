@@ -1,0 +1,477 @@
+{
+  "task": "CCI-1 scoped scientific follow-up",
+  "base": "a1a32e64bf8b3da5798bf846e1e1297e7e1b0b69",
+  "edition": "cci-20261229",
+  "execution": "cci-follow-review",
+  "agent": "/root/science_follow",
+  "harness": "Codex GPT-6, same model family possible",
+  "start_of_capture": "2026-12-29T21:07:12Z",
+  "completed_at": "2026-12-29T21:08:57Z",
+  "trace": "cci-follow-review/trace.jsonl",
+  "trace_sha256": "432a8762c3dd27004c512513b34aa8ebb18e83600b254114dbec568f04a52c8e",
+  "acquisition": "Initial sandbox DNS failure for all nine. Retried via approved HTTPS curl using fetch.py. All nine official publisher locators and SHA-256 match source revision 1. No independence claimed within a publisher. Captures retained privately.",
+  "sources": [
+    {
+      "event": "direct-inspection",
+      "execution": "cci-follow-review",
+      "capture": "capture-174e7d891eab457a8b29c8178a441ddb",
+      "source": {
+        "kind": "source",
+        "id": "src-go3",
+        "revision": 1
+      },
+      "locator": "https://go.dev/blog/waza-talk",
+      "retrieved_at": "2026-12-29T21:07:12Z",
+      "sha256": "b962b8ab91a701c58fe1a18da879f383d38109e483a6388a16664d24ac2a2f82",
+      "source_record_sha256": "fc3a109d3796f9f242e18323de0e3292884a160effddab2c2c6c8bc6fe5e63c8",
+      "locator_detail": "Opening distinction",
+      "lines": [
+        453,
+        460
+      ],
+      "byte_range_half_open": [
+        19789,
+        20375
+      ],
+      "passage_sha256": "551c1b634da94afea56e87ceeadf62aba929a52fdb178362a44804da9427bf48",
+      "assessment": "Go blog distinguishes composition from simultaneous execution and explicitly relates them. Relevant to both broad senses, no channel requirement."
+    },
+    {
+      "event": "direct-inspection",
+      "execution": "cci-follow-review",
+      "capture": "capture-d4ec8dbfc51d47b4ac1f0689c862a24b",
+      "source": {
+        "kind": "source",
+        "id": "src-go4",
+        "revision": 1
+      },
+      "locator": "https://go.dev/doc/effective_go",
+      "retrieved_at": "2026-12-29T21:07:13Z",
+      "sha256": "9a72a7a4580f8852019a632d5bd07cf30a33adbd580752f4f800a685d9fa8ef3",
+      "source_record_sha256": "888c69316857d7fbb5961b5d80c8be9003eb241feefee55338b04302a1b41aed",
+      "locator_detail": "Concurrency / Parallelization",
+      "lines": [
+        3631,
+        3641
+      ],
+      "byte_range_half_open": [
+        118593,
+        119131
+      ],
+      "passage_sha256": "2cbdf998288ed1ef09f954a07a52c348e8f593da317b7842ecc4292b669eb4d9",
+      "assessment": "Effective Go independently executing components support both broad uses. Multiple CPUs illustrate parallelization, no speedup guarantee. Same Go lineage, references talk."
+    },
+    {
+      "event": "direct-inspection",
+      "execution": "cci-follow-review",
+      "capture": "capture-aad3e7b46888483aa94ee39b11aee141",
+      "source": {
+        "kind": "source",
+        "id": "src-go5",
+        "revision": 1
+      },
+      "locator": "https://go.dev/blog/pipelines",
+      "retrieved_at": "2026-12-29T21:07:13Z",
+      "sha256": "2fcd14864641f78cfd8dc51850e319001d2423e72d815b82c3a22822b9291952",
+      "source_record_sha256": "673cfea2b1ea347d8e60fd9a6b699a52b639b94ea52c730b09d67dfc865ac3b5",
+      "locator_detail": "What is a pipeline?",
+      "lines": [
+        457,
+        470
+      ],
+      "byte_range_half_open": [
+        20155,
+        21037
+      ],
+      "passage_sha256": "070aa49ba6cdcf6733a1520c19e7c7d967e0a3869e691500570349fe01b30f53",
+      "assessment": "Go blog informal stages linked by channels. Source and sink need only one direction. No formal requirement on Go programs."
+    },
+    {
+      "event": "direct-inspection",
+      "execution": "cci-follow-review",
+      "capture": "capture-fda0efceb4ba421f84f158d4e16dca4d",
+      "source": {
+        "kind": "source",
+        "id": "src-py9",
+        "revision": 1
+      },
+      "locator": "https://docs.python.org/3.13/library/threading.html",
+      "retrieved_at": "2026-12-29T21:07:13Z",
+      "sha256": "405fa030f4925941f44035d9d05751da6a1f6e8c9076f36dddb0d5028fdb5d06",
+      "source_record_sha256": "7818b439e1c3a5babe840a00fe048e557936aaa054069389213f3334d79b9a34",
+      "locator_detail": "GIL and performance considerations",
+      "lines": [
+        287,
+        309
+      ],
+      "byte_range_half_open": [
+        18701,
+        21308
+      ],
+      "passage_sha256": "7021ea0cf9f7ff4f5b3dca5f5c37c9dc78ddba31842d20e2be3b517c530703df",
+      "assessment": "Python 3.13 threading under GIL permits concurrency despite serialized Python bytecode. Free-threaded builds limit generalization. No general scheduling guarantee."
+    },
+    {
+      "event": "direct-inspection",
+      "execution": "cci-follow-review",
+      "capture": "capture-e92d9fc1615f4343a48381e3547b6fe5",
+      "source": {
+        "kind": "source",
+        "id": "src-py1",
+        "revision": 1
+      },
+      "locator": "https://docs.python.org/3.13/reference/executionmodel.html",
+      "retrieved_at": "2026-12-29T21:07:13Z",
+      "sha256": "243a8318c1922dd9aec99afbb009949cdd4e06189cecd7a4fcdff79715fd57d4",
+      "source_record_sha256": "236141aab40b8c268af241ff5c6c1e05f0be99742c6f78ca07378270edd1838c",
+      "locator_detail": "4.2.1",
+      "lines": [
+        236,
+        257
+      ],
+      "byte_range_half_open": [
+        13022,
+        15605
+      ],
+      "passage_sha256": "7a624ef61c47a01b422c35fe084b0f741f2d55e3af80d6c0833386026f1a106f",
+      "assessment": "Binding includes parameter names and identifier targets."
+    },
+    {
+      "event": "direct-inspection",
+      "execution": "cci-follow-review",
+      "capture": "capture-e90b3c75488e4eb7a57a42259863b7b5",
+      "source": {
+        "kind": "source",
+        "id": "src-py12",
+        "revision": 1
+      },
+      "locator": "https://docs.python.org/3.13/reference/simple_stmts.html",
+      "retrieved_at": "2026-12-29T21:07:14Z",
+      "sha256": "98ff3230a03989c7fb326188416f74232669af1e58edde631f2b13cadc6a5c0a",
+      "source_record_sha256": "5e92c0221f7459259ea76f6e025c613f69f4c80f7b53d9023b2cead3af956f18",
+      "locator_detail": "7.2",
+      "lines": [
+        305,
+        323
+      ],
+      "byte_range_half_open": [
+        22975,
+        24580
+      ],
+      "passage_sha256": "ab25f700f1cfb7f231320bfd163d6a876901621691a320a04fc765ae96c112e1",
+      "assessment": "Identifier assignment selects a namespace. Rebinding depends on previous binding there."
+    },
+    {
+      "event": "direct-inspection",
+      "execution": "cci-follow-review",
+      "capture": "capture-31ae13c411d44c56b5b290a5a3e37680",
+      "source": {
+        "kind": "source",
+        "id": "src-py5",
+        "revision": 1
+      },
+      "locator": "https://docs.python.org/3.13/tutorial/classes.html",
+      "retrieved_at": "2026-12-29T21:07:14Z",
+      "sha256": "f45d9c89358ffbd07fd6e029b0ea6e2f76dc962d469f09c81a4e1a0aa7fa0431",
+      "source_record_sha256": "22252acdda380db12c6ae222d241b241a31a5958fac69c1102e7870a7c21c865",
+      "locator_detail": "9.2",
+      "lines": [
+        273,
+        315
+      ],
+      "byte_range_half_open": [
+        15093,
+        20117
+      ],
+      "passage_sha256": "a655c88db965b32a2e4abca8de79eea60cd532a76cc22c72b0659b7d7ee831bf",
+      "assessment": "Namespaces are mappings. Invocations have local namespaces. Static scope determines lookup regions."
+    },
+    {
+      "event": "direct-inspection",
+      "execution": "cci-follow-review",
+      "capture": "capture-b91d40aa7cf14eb8868e27c882d9d305",
+      "source": {
+        "kind": "source",
+        "id": "src-py7",
+        "revision": 1
+      },
+      "locator": "https://docs.python.org/3.13/glossary.html",
+      "retrieved_at": "2026-12-29T21:07:14Z",
+      "sha256": "35341ab5303716b89b472f48d444e628863a284be8f1fd8d8ee6d6122c1d4923",
+      "source_record_sha256": "586840fad82776e379d9eb71f66a350c7de12da32a4d2973a6448b3058018a98",
+      "locator_detail": "module",
+      "lines": [
+        998,
+        1002
+      ],
+      "byte_range_half_open": [
+        126177,
+        126703
+      ],
+      "passage_sha256": "e1515ffe8d9140fc185960a7fe722fb4cef93ff5696b02791bfdaee57227f378",
+      "assessment": "Modules have namespaces."
+    },
+    {
+      "event": "direct-inspection",
+      "execution": "cci-follow-review",
+      "capture": "capture-abe6a92ac73a400d893685c6ad595775",
+      "source": {
+        "kind": "source",
+        "id": "src-j0",
+        "revision": 1
+      },
+      "locator": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-6.html",
+      "retrieved_at": "2026-12-29T21:07:14Z",
+      "sha256": "e33a342b27d265bec9fac354212e1d7192765de7f50a453cdf498fc31cc7ed36",
+      "source_record_sha256": "19fbff2679d32bbc2be5fcea4275f1c457a564d05c10fa3c97869a9423811890",
+      "locator_detail": "JLS 21 \u00a76.3",
+      "lines": [
+        1164,
+        1179
+      ],
+      "byte_range_half_open": [
+        82584,
+        83534
+      ],
+      "passage_sha256": "5b057d9f25f30cb8f14e522d376ca11761314bdf57aed403dea7800424b33109",
+      "assessment": "Simple-name references depend on shadowing even within a declaration scope."
+    }
+  ],
+  "claims": {
+    "q01": {
+      "revision": 1,
+      "sha256": "a9ded12612588eef2f2c12105e2f58313052763cda528e01d4ca6b086b799d13",
+      "left": "c-9f26754591084e23b6542a96ab6d4ad5",
+      "right": "c-05ea39b86e0d43fb88d5ced323b8767f"
+    },
+    "q02": {
+      "revision": 1,
+      "sha256": "2d25749ba2fd09c01e8de8361a8a9dcfeeb4b31b15dfb9e2883458414291c37d",
+      "left": "c-b002570e43934ba58d21f7c56f0e4225",
+      "right": "c-5a31dfd9be2745d381f5d5acf8a3e6b2"
+    },
+    "q03": {
+      "revision": 1,
+      "sha256": "d28c25855ec7478024386724653085a982a2340e206e8deb136cb62fd6239091",
+      "left": "c-b196d32736b84921b7f6374b1c6355e2",
+      "right": "c-a8c5975387d64532a9827803e3695958"
+    },
+    "q04": {
+      "revision": 1,
+      "sha256": "3bebbb1bede052c6f48ed99a6d224d4e2c168e6f5bec5897e3a08992662fe381",
+      "left": "c-0eb394d83e0c449a8e86d060449d2ba6",
+      "right": "c-fcec4d9dcc004d7c9a3364cf3aa371a3"
+    },
+    "q05": {
+      "revision": 1,
+      "sha256": "7d37a8c384cbdfce3dfa8fd1ad5292c527d7163546e4edcc25a813946299ffb2",
+      "left": "c-e84a2594ea0947aa997fc2b1a5ee6b0e",
+      "right": "c-61162df969d94996b635359794e22036"
+    },
+    "q06": {
+      "revision": 1,
+      "sha256": "c9a0e85e8ed266cfab6d632299711265bd00c7ee2a9871d415fff11248fe12d9",
+      "left": "c-db26658dd7854f0d8040142602689ebb",
+      "right": "c-c81c7ebada5045489f410b11af15f938"
+    },
+    "q07": {
+      "revision": 1,
+      "sha256": "060fb7e247848542b1b278e5cac1775c366eea799c975edb7910709634bc6ca5",
+      "left": "c-9a83e5a138754a739744e42a25740561",
+      "right": "c-08b1f940771d4972804803c7bcac907d"
+    },
+    "q08": {
+      "revision": 1,
+      "sha256": "e1e92afc8e7f5ee7ecff29c0a084d175a18e1d57d84bbf94a47078581c0ca827",
+      "left": "c-b1e34568f790478e9e0ea137f2836709",
+      "right": "c-5ab9883ce2c7498fbae48e5870f7ea72"
+    },
+    "q09": {
+      "revision": 1,
+      "sha256": "0327421521c79955ee46c1e5a78705805a7c79216cf9bf2400182d98cac05e95",
+      "left": "c-5896cc4acb8347f2b83fe305a2a0bb47",
+      "right": "c-01babf58c2ae4b178c663702bdfcfb18"
+    },
+    "q10": {
+      "revision": 1,
+      "sha256": "0c8791961a92503d7841f259be17302c84cff7c72f7258b57503579d030e193b",
+      "left": "c-b13a614a705b4f4b910fa91bd25673c7",
+      "right": "c-43823ed4dc724a5882e0951d34688292"
+    },
+    "q11": {
+      "revision": 1,
+      "sha256": "0e0d3bb91acae1a669d94ec4185442b8afc877d2ca48dcc8b311da4cdf460765",
+      "left": "c-5efa2367856446b09a14ade3439932e1",
+      "right": "c-27cc1bb347bf4b84830b59df0ac4f0d4"
+    },
+    "q12": {
+      "revision": 1,
+      "sha256": "72a3e3f773382d6b7d33ea96293614d5d977772b6e547330002e65ebae53ca36",
+      "left": "c-094f0f613d0944a8b5ce63907f6cda5c",
+      "right": "c-a79a3f5dbfdd498ba00a733b498a57f4"
+    },
+    "q13": {
+      "revision": 1,
+      "sha256": "cf95fead226fdab2ee633de584d31360a55e8ae1d956957332b8d9ce24dfe3e3",
+      "left": "c-667c3a1634ab4fbf99f149a86b5dd743",
+      "right": "c-583a1b96f7d74a5d9d973225cc289117"
+    },
+    "q14": {
+      "revision": 1,
+      "sha256": "bf81e8c1c547b3abf93b3b2988b1409285e527aae4bc8a78c09d8baa53f708a9",
+      "left": "c-ea6ac834346343e2ba8766d50f616852",
+      "right": "c-b47570ac536b48b7b8491b57c79c81d4"
+    },
+    "q15": {
+      "revision": 1,
+      "sha256": "f06c6851cb4be3a12506a3629a646e17ca7233d1d3b9e9ce1d45597ad1f968df",
+      "left": "c-5866a73570174a0aa1f42c94eaa05529",
+      "right": "c-6f43b47946704126a1b0afe59c012415"
+    },
+    "q16": {
+      "revision": 1,
+      "sha256": "60e366ea987ae5c0a9f11a068d3c75e6344d5b88c60f340f8ba1541499a04c2f",
+      "left": "c-56152632eaa440a4bc3b4ef0cda0e1b5",
+      "right": "c-b2cd209608984c9287df0e29bc7b7d04"
+    },
+    "q17": {
+      "revision": 1,
+      "sha256": "cb2a8cdd6d7639ebfeb6be93a87d834614a3cf4c74e1d52cf07395054ab27daa",
+      "left": "c-30d75dab0a0d472ba2497ae2381002bc",
+      "right": "c-76a256003c56479896fb56b2bc2ec246"
+    },
+    "q18": {
+      "revision": 1,
+      "sha256": "feca5415c63334d8d774a4c564cb67b21d3c6a9d3f18ca86ae0c1d05dbf59f37",
+      "left": "c-bf9d8988f23846cfbfba452691276cbf",
+      "right": "c-cbe30b097bb8443e9ce6c69dee0224ff"
+    },
+    "q19": {
+      "revision": 1,
+      "sha256": "38c8765ec43947087894d3c03041cd5216023a843b98a2c8ed53fe39c09ae57f",
+      "left": "c-aad0137c9ba14749b8686ceaa3c8cbf6",
+      "right": "c-cceed247d5fe436e9300d200e99903b9",
+      "bindings": {
+        "q19-src-go3--1.json": "21ae704faecae83866270c0e6ac1871ef1ed4d517ebbc54525cc78d90a9abdbf",
+        "q19-src-go4--1.json": "5f0c19b0b7bfeb5e90cec7d2cd67893be1ac36f770b67530e0ff17eb9e02ebf0",
+        "q19-src-py9--1.json": "428465a4f9620351077528f7e33dd6663342b6a50710d9ce4a34a4eb935f77f3"
+      }
+    },
+    "q20": {
+      "revision": 1,
+      "sha256": "42a09174ffcbecd4255d9a36aab856d016b5b3032db24c283ec8ef4519104ac6",
+      "left": "c-5d11e84cc7fa452bbb142a70438b9dd4",
+      "right": "c-4f1900736a90435494d8ed54f98948b6"
+    },
+    "q21": {
+      "revision": 1,
+      "sha256": "9ec2574209d2b4e0b43be54b8c1263ca7b1066e0060cca012cd628bd49aea474",
+      "left": "c-9f1a211124d34d80941a267970f29e2e",
+      "right": "c-cb54e0c1848f4f5c99a7800b99e02d9b"
+    },
+    "q22": {
+      "revision": 1,
+      "sha256": "5988deca4035aa6ab9edf886591100d730869721d0fcfdc6b2237fed933ae996",
+      "left": "c-4cd33eee7f4c44a1950099cd3a760096",
+      "right": "c-16292618bfe84229a9c7777f97193913"
+    },
+    "q23": {
+      "revision": 1,
+      "sha256": "65492785ff20ce1a394f95be38992d5a25121aedbd46629170d28ec898c159d2",
+      "left": "c-cf15452e2eb94c60844435f2b1e09f80",
+      "right": "c-7e1320135bb2440c941793b4083afd50"
+    },
+    "q24": {
+      "revision": 1,
+      "sha256": "e3a925706a29d9d48bf71749b2de950fe049a26c6ee393b19b1e875f61c4777a",
+      "left": "c-5629c05e0db54e999ec6ad085ec691d3",
+      "right": "c-45b131915b0649fca656c9592592605f"
+    },
+    "q25": {
+      "revision": 1,
+      "sha256": "1a8c0e916d4507f6b5cf6a8e31a843cad9c599b42727993dda30db96db779670",
+      "left": "c-5a620590964049d5ad092b62bbbdc4c4",
+      "right": "c-3f1e67a4fe574f5f914102f743f48978"
+    },
+    "q26": {
+      "revision": 1,
+      "sha256": "6bd73d9b5a82bf58b75ad8c65c3f233fb9242ba9cc7149d3c098f4c52c33d034",
+      "left": "c-511eb8122be0489696e414d20676d920",
+      "right": "c-92e5229cbd4545d38d28ec1851ed294d"
+    },
+    "q27": {
+      "revision": 1,
+      "sha256": "c07de3aabdf201845f059589111619cda1e6d8d9a59121b432f2ca3b93e7d54b",
+      "left": "c-20496cb116054eb18fdf7621e3846228",
+      "right": "c-ea777ec2f76242548775fe79e781d62d"
+    },
+    "q28": {
+      "revision": 1,
+      "sha256": "b717241d9d59fadde3ee833e863feec90ccc8be5b7b9dd1c08bc10e672db97c7",
+      "left": "c-51406f5edd7c4aa4812219b24e8c714f",
+      "right": "c-e0c6d54f2ff141bf8841f4c7cbd50885"
+    },
+    "q29": {
+      "revision": 1,
+      "sha256": "282b236996d03197e200a6b1061302cd5f1911e4282217829b94112584cb8315",
+      "left": "c-dc3d6c9f9bcd47649b961262c9db2257",
+      "right": "c-aad0137c9ba14749b8686ceaa3c8cbf6",
+      "bindings": {
+        "q29-src-go3--1.json": "8d392d1db29419ab2d4c39a5ebe92b4def38cac70735b0c6b3f5feeac149e1ba",
+        "q29-src-go4--1.json": "befcee2f3fe863d80be514aa1f3091e197c049bc48708a308a80785ce7a613fb",
+        "q29-src-go5--1.json": "e42dc70701cde520563f4c41d601662c770a21ed0025bfe46ce0a098579a6b2a"
+      }
+    }
+  },
+  "inventory": {
+    "senses": 57,
+    "claims": 29,
+    "edges": {
+      "contrast": [
+        "q01",
+        "q02",
+        "q03",
+        "q04",
+        "q05",
+        "q06",
+        "q07",
+        "q08",
+        "q09",
+        "q10",
+        "q11",
+        "q12",
+        "q13",
+        "q14",
+        "q15",
+        "q16",
+        "q17",
+        "q18",
+        "q19",
+        "q20",
+        "q21",
+        "q22",
+        "q23",
+        "q24",
+        "q25",
+        "q26",
+        "q27",
+        "q28"
+      ],
+      "specializes": [
+        "q29"
+      ]
+    }
+  },
+  "method": "Read exact HTML passages and normalized context. Compare claim bytes and parsed endpoints, group relations by asserted type, test inclusion and converse with constructed witnesses. Only q19 and q29 assessed in full. Other claims hashed for population identity only.",
+  "decision": {
+    "q19": "Supported within stated descriptive limits. Alternating independent tasks on a single worker lack simultaneous execution. Simultaneously running independent tasks satisfy both. Contrast in both directions does not imply exclusion. go3 and go4 control the distinction, py9 illustrates one configuration only.",
+    "q29": "Supported within stated descriptive limits. Independent channel-connected stages satisfy the broad definition even when interleaved. Independent workers on separate queues without stage-to-stage transfer defeat the converse. go5 controls topology, go3 and go4 control concurrency. Specializes goes from pipeline to concurrency. Only narrower reverses it.",
+    "projection": "q19 left and q29 right are equal as complete parsed endpoints. Retain q19 contrast and q29 specialization as distinct bindings including their own scopes, limitations, witnesses and dependencies. Same wording of conditions does not authorize scope transfer. Primary lookup ordering is editorial."
+  },
+  "leads": {
+    "synonym": "Insufficient. Shared Scope alias on q05 left, q18 right and q26 left fails to prove equivalence. A hidden declaration may still be in scope while unavailable by simple name (j0). Static lookup regions in py5 do not establish full interchangeability with Java declaration scope. q29 pipeline alias is one endpoint only.",
+    "related": "Strong direct lead. go3 opening explicitly relates concurrency and parallelism while distinguishing them. q19 asserts only contrast. Alternatively q24 module and namespace are connected by possession (py7), while function-local namespaces defeat equivalence (py5). No general contrast-to-related rule.",
+    "prerequisite": "Strong conditional lead. q15 right Rebinding requires prior q06 left Binding for the same name in the resolved namespace (py12 \u00a77.2, py1 \u00a74.2.1). A first local binding can hide an outer binding without replacing it. A previous association need not have arisen through assignment. Same-object reassignment need not meet q15 change-of-object definition. This is a necessary prior state, no teaching order or sufficiency."
+  },
+  "limits": "No new relation approved. Require distinct exact scoped claims and independent verification before admission. This review does not authenticate release selection, qualify operations, or certify an archive. Recheck on interpretation, evidence, scope or rule change and by 2027-12-28."
+}

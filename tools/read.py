@@ -15,8 +15,16 @@ def open_edition(path, edition, digest=None):
 
 
 def resolve(engine, name, sense=None):
-    if sense:
-        return engine.run('resolve', term=name.casefold(), sense=sense)
+    if sense is not None:
+        result = engine.run('resolve', term=name.casefold(), sense=sense)
+        # Only surface contexts actually selected by the interpreter.
+        if result['status'] in ('unqualified', 'qualified') and 'bindings' in engine.describe()['fields']:
+            result['contexts'] = {}
+            for uid in result['value']['matched']:
+                row = engine.run('inspect', id=uid)['value']
+                contexts = (parse(raw.encode()) for raw in row['facts']['bindings']['value'])
+                result['contexts'][uid] = [c for c in contexts if c['claim'] == sense]
+        return result
     try:
         return engine.run('inspect', id=name)
     except DataError as error:
@@ -48,7 +56,7 @@ def main():
     parser.add_argument('package', type=Path)
     parser.add_argument('operation', nargs='?', default='describe')
     parser.add_argument('inputs', nargs='?', default='{}')
-    parser.add_argument('--edition', default='1.0.0')
+    parser.add_argument('--edition', default='1.0.1')
     parser.add_argument('--sha256')
     args = parser.parse_args()
     try:
