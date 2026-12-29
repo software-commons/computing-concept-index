@@ -1,0 +1,132 @@
+{
+  "builds": [
+    {
+      "sha256": "c1e214c2d936af3eb9df8db718be25898a8b321396ed4b90995b12196b2dd7f7",
+      "time": "2026-12-29T21:18:14.049764+00:00"
+    },
+    {
+      "sha256": "c1e214c2d936af3eb9df8db718be25898a8b321396ed4b90995b12196b2dd7f7",
+      "time": "2026-12-29T21:18:16.718623+00:00"
+    }
+  ],
+  "commit": "1222418798df0ac1d1ecbaaa9a0ba8f1608ea20e",
+  "completed_reproduction": "2026-12-29T21:18:20.260036+00:00",
+  "decision": "Pass for technical projection and offline interpretation of this candidate only, with the separately hashed documentation and historical replay correction. No scientific, integration, trust or publication authorization.",
+  "execution": "/root/follow_technical",
+  "expires": "2027-12-28T00:00:00Z",
+  "harness": "Codex desktop",
+  "historical_note": "Original review commit omitted historical adoption needed by the documented verifier. Replayed after supplying the identical adoption blob 3188d17f5b178f375f6b6419803da76442d51400 from the original edition, also checked in the corrected worktree. Historical q29 concurrency lookup was empty. Both profiles, all IDs and alias lists survived two-report replay.",
+  "historical_recheck": {
+    "candidate": {
+      "approval": null,
+      "contract": "software-commons/1.0",
+      "dataset": "computing-concept-index",
+      "edition": "1.0.0",
+      "engine": "1.1.1",
+      "rules_edition": "1.0.0",
+      "rules_sha256": "b170300b61cea10731e28d8c4c4a9e43471408ff5354c215df84eec087ad256a",
+      "schema": "cci/sense",
+      "schema_edition": "1.0.0",
+      "schema_sha256": "630f3a466884352de614bc46171bae54d5fa15333227b0fdd2e14fccc9bebca6",
+      "sha256": "0f1f3a3d62b5f5516c5dc996a11aa801f0a62f0eed81de47182368b629ff74ee",
+      "source": "369cffdc3da86d27a8fbeefb907f4a280d7d5160"
+    },
+    "cases": 48,
+    "cases_sha256": "a43abecbee1d5ad61444591322952459eaa543d6eca85abc19177fd7ad5e30b9",
+    "interpreter": "1.1.1",
+    "published": false,
+    "report_sha256": "989b91bffca9de261c4ba2aea28e58f11cf64ed2ada9ab042904d8b9093a5581",
+    "selected_bindings": 29
+  },
+  "history": {
+    "identities": 57,
+    "package": "0f1f3a3d62b5f5516c5dc996a11aa801f0a62f0eed81de47182368b629ff74ee",
+    "profiles": [
+      {
+        "binding": "after initializer",
+        "language": "Synthetic A",
+        "scope": "c-e84a2594ea0947aa997fc2b1a5ee6b0e"
+      },
+      {
+        "binding": "at block entry",
+        "language": "Synthetic B",
+        "scope": "c-e84a2594ea0947aa997fc2b1a5ee6b0e"
+      }
+    ],
+    "report": "989b91bffca9de261c4ba2aea28e58f11cf64ed2ada9ab042904d8b9093a5581"
+  },
+  "method": "Two extractions of the candidate Git archive. Installed wheel offline with no dependencies and compared all seven reader modules to the reader commit. Verified qualification tool Git blob 835f25e005d41a98d4bb8abf09f367605d185e5c at 2db0a594e7dbc50c62659c9e306e9c2e3c48a0da. Ran using local Python and dependencies. Hosted CI must verify Python 3.12.",
+  "model": "GPT-6",
+  "observations": "Checked all 342 directed traversal queries against independently mapped claim endpoints and all 62 endpoint contexts against scope, assumptions, exclusions, witness, side and other identity. Concurrency q19 and q29 now agree on identity while preserving contrast versus specialization. Rebinding requires Binding in one direction. Mutation and Aliasing have reciprocal related links. No production synonym is supported. Four synonym cases test absence only.",
+  "operation_counts": {
+    "area": 4,
+    "compare": 4,
+    "contrast": 4,
+    "filter": 4,
+    "inspect": 4,
+    "narrower": 4,
+    "prerequisite": 4,
+    "related": 4,
+    "resolve": 6,
+    "search": 4,
+    "specializes": 4,
+    "synonym": 4
+  },
+  "production": {
+    "contrast": 56,
+    "narrower": 1,
+    "prerequisite": 1,
+    "related": 2,
+    "specializes": 1,
+    "synonym": 0
+  },
+  "python": "3.13.5",
+  "qualification": {
+    "candidate": {
+      "approval": null,
+      "contract": "software-commons/1.0",
+      "dataset": "computing-concept-index",
+      "edition": "1.0.1",
+      "engine": "1.1.1",
+      "rules_edition": "1.1.0",
+      "rules_sha256": "f87b64c433cf4aba52c4c5b49ff17ce4475a0f7f95ebcef79df345139f4604f3",
+      "schema": "cci/sense",
+      "schema_edition": "2.0.0",
+      "schema_sha256": "377892cf5969d4b19153a464f567a4ea169130b4ba7c03028648f7726bf13c45",
+      "sha256": "c1e214c2d936af3eb9df8db718be25898a8b321396ed4b90995b12196b2dd7f7",
+      "source": "13610f6a00e1e0f819984e3ce58e46f76198d0f7"
+    },
+    "cases": 50,
+    "cases_sha256": "e38c7a1e47f52d1ae746254b06e1044f177586dd7340bd5df661c128cc0635d9",
+    "interpreter": "1.1.1",
+    "published": false,
+    "report_sha256": "06884fd543a4b3809d836ed83bc6254be88cc2abc37019f26cb7c00d916eab0e",
+    "selected_bindings": 31
+  },
+  "qualified_check_time": "2026-12-29T21:18:18.211920+00:00",
+  "reader_commit": "a86b40ced8a6c064b47033a14bcfcbd16f16a35f",
+  "reader_files": {
+    "__init__.py": "1dc159544c9fd2c2d884d25a77451679cc7a7df6459977d94c6fa520ced2840c",
+    "__main__.py": "d0b578acd009855bdc598d8a452630dcabdd7ba981789f7088c9a9696d5f79ba",
+    "algorithms.py": "d252f493b0522028bd84f792a736c11880dd1b23eee8fd11e3830bd6f196502e",
+    "definitions.py": "10badb22e6fb94d851498c3bc929796be37e777442b09141dc3c1e6f46b3680c",
+    "expressions.py": "c159db247c3c539eb19b58e5fb1af79ee75c487089b7324b35beaada6ce255a3",
+    "package.py": "9525e74302078c798c71c7184a34d009d9c6ca082603c8b7da7d40bf639144e3",
+    "runtime.py": "d0800cfee9a6c988cb32dc9bc9df1ca3217c21d5feb499b55ee04b2a189e2382"
+  },
+  "renew": "Any material change to evidence, artifacts, rules, reader or assumptions requires fresh review.",
+  "reviewed_at": "2026-12-29T21:19:07.945040+00:00",
+  "reviewed_follow_up_lf_sha256": {
+    "README.md": "24264ea6ca9255402c608a5312aa17bb8311b12aacdc11836a9861696753b0ec",
+    "docs/history.md": "b24f40cc36c07b39ba01cf760197dabe702db49890638c80b832a1d471e212e9",
+    "docs/operations.md": "c06d214e664870aaa1ab592198b575e2bfb5992d798f3f85c59958ddf6587ae2",
+    "docs/verification.md": "8d659f522eee77a1f8e974e4c80d052d4c275f3c97c713d8d31970fe60f91873",
+    "history/1.0.0/sces/adoption.json": "0cf561c0f1030e0d85587c6874f4fbfecf3bcfb534a3298d4a176dbcf4f45245",
+    "research/findings.md": "2191bedd9bfc27810dbc038f790e864ac030284fb4103ab31148643f5c095ff3"
+  },
+  "started_reproduction": "2026-12-29T21:18:11.632252+00:00",
+  "synthetic": "Independent assertions on test_relations source fixture builder. Single requirement and chain direct only. Missing registry target and cycles of lengths 1, 2, 3 rejected. Two parents with serial and parallel exclusions, keys swapped and selection reversed. Exact inverse, filter, unknowns, lookup, provenance and symmetric synonym passed. Structural fixtures only.",
+  "tests": "19 of 19 repository unittest cases passed separately",
+  "validator_sha256": "40b336eb833a6e783f1fed557d040ab6cacf8037d17180f9b534c1f380a7b8da",
+  "wheel_sha256": "cb1642aa41f43c9dd2bbeeeec855a3d75dbc920a6014de367798866380e6687d"
+}

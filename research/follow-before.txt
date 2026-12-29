@@ -1,0 +1,6 @@
+prerequisite CycleError ('nodes are in a cycle', ['c-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'c-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', 'c-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'])
+specializes ['c-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', 'c-cccccccccccccccccccccccccccccccc']
+filter B {'matched': [], 'unresolved': ['c-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', 'c-cccccccccccccccccccccccccccccccc'], 'excluded': ['c-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa']}
+conditions {'evidence': ['q1', 'q2'], 'value': ['only q1']} limits {'evidence': ['q1', 'q2'], 'value': ['except q1']}
+q19 ['c-aad0137c9ba14749b8686ceaa3c8cbf6']
+q29 []

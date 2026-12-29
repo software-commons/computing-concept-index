@@ -1,0 +1,95 @@
+{
+  "decision": "Local reproducibility and scoped operation checks passed. No authority to publish or certify.",
+  "engine_archive_sha256": "b09df35b6e0989656d1689c676b5ab66be91349f6d6fd40209cf4cb7d0b0af04",
+  "engine_commit": "a86b40ced8a6c064b47033a14bcfcbd16f16a35f",
+  "engine_install": "git archive --format=zip <engine_commit> commons_engine extracted into private site. Python -I -B with this site inserted first, runpy.run_path as __main__.",
+  "findings": [
+    "Two fresh builds matched supplied document bytes. Both SCIRS runs mapped 29 claims and passed 48 fixtures. Checked explanations, identity, operation, input and trace bindings in every result.",
+    "Matched selected artifact, publication and verification hashes, 29 claim bodies, 58 dependency records, both sides and direct links. No independent rerun of SCES policy validator or reacquisition of sources in this operation check.",
+    "Ambiguous and absent inspect, invalid type, missing argument, wrong edition and wrong digest rejected. Client returned three Scope alternatives and one q05 match. Resolve requires prefolded input. Concurrency projects q19 as interpretation and includes q29 as additional evidence.",
+    "Three relations (related, prerequisite, synonym) have no admitted edges. Empty direct sets only for those relations. Conflict fixtures probe competing senses or incompatible alternatives, not conflicting evidence states. No authenticated release review, CI or merge-candidate confirmation."
+  ],
+  "finished_utc": "2026-12-29T06:35:54.042153+00:00",
+  "jsonschema": "4.10.3",
+  "operations": {
+    "area": "0b4985a885da7d0fd748d94f37d985f11e744122a0c3937ed82b728091fc1b2e",
+    "compare": "2107c86cfe3728e7ebc71208bd3d325ed3bc4f4f7e4388504290ae3a574b84f1",
+    "contrast": "36996b50e4c5ff778c3f5845e0f5aba4620d4b36daf87b7ccc6aff7c6ff5d2f4",
+    "filter": "356eee37af925937c6f629b1a41a88b365d051e578703698e7ddbd340d521ddf",
+    "inspect": "abe4e773e124ec0439e21175a30c2c2964e043e973f6d99446c3bfc7a50db541",
+    "narrower": "5d6f7139a7eaec8e7172921b0e54cda1845a34f00f5d747c0e45fe68a111f750",
+    "prerequisite": "f1bca687db4f1f27a108d8d06b9eea85832ec0d624c11a2f1ef68c2ab04a928e",
+    "related": "6bbc24f19103ed1efcf4f6ee8a8bcbbd36a5e590fd2ba33ea26420f50f43ced9",
+    "resolve": "1d37d109f4eefd1935ed7d50a54874e5bfcd705fde549c527c75774744cc07be",
+    "search": "01f8fd966002c897e122730354d6a31818f1a79f81a39c2b5fbed04f00b9a6c7",
+    "specializes": "68d258773e67a890e7bd945fe15ccaf69735f026b80a6d994131e52afedc66f5",
+    "synonym": "1139044a2245d480286db4e4b527451d73f92a739c58fdd9c53d63c3f8985d44"
+  },
+  "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+  "result_list_sha256": "0a341fb6872351127987f15cc003b677b76becacddfee756ae160089ed3f3a64",
+  "runs": [
+    {
+      "args": [
+        "RUN/0"
+      ],
+      "exit": 0,
+      "script": "product/tools/index.py",
+      "stdout": "0f1f3a3d62b5f5516c5dc996a11aa801f0a62f0eed81de47182368b629ff74ee",
+      "stdout_sha256": "e5a06931635c009544270e34f1a310bf1d4bdcc8ad497937da8ded77ef215b1e"
+    },
+    {
+      "args": [
+        "RUN/0/knowledge.json",
+        "WORK/product/knowledge/cases.json",
+        "--index",
+        "WORK/product",
+        "--report-sha256",
+        "989b91bffca9de261c4ba2aea28e58f11cf64ed2ada9ab042904d8b9093a5581"
+      ],
+      "exit": 0,
+      "script": "standard/tools/qualification/knowledge.py",
+      "stdout": "{\r\n  \"candidate\": {\r\n    \"approval\": null,\r\n    \"contract\": \"software-commons/1.0\",\r\n    \"dataset\": \"computing-concept-index\",\r\n    \"edition\": \"1.0.0\",\r\n    \"engine\": \"1.1.1\",\r\n    \"rules_edition\": \"1.0.0\",\r\n    \"rules_sha256\": \"b170300b61cea10731e28d8c4c4a9e43471408ff5354c215df84eec087ad256a\",\r\n    \"schema\": \"cci/sense\",\r\n    \"schema_edition\": \"1.0.0\",\r\n    \"schema_sha256\": \"630f3a466884352de614bc46171bae54d5fa15333227b0fdd2e14fccc9bebca6\",\r\n    \"sha256\": \"0f1f3a3d62b5f5516c5dc996a11aa801f0a62f0eed81de47182368b629ff74ee\",\r\n    \"source\": \"369cffdc3da86d27a8fbeefb907f4a280d7d5160\"\r\n  },\r\n  \"cases\": 48,\r\n  \"cases_sha256\": \"a43abecbee1d5ad61444591322952459eaa543d6eca85abc19177fd7ad5e30b9\",\r\n  \"interpreter\": \"1.1.1\",\r\n  \"published\": false,\r\n  \"report_sha256\": \"989b91bffca9de261c4ba2aea28e58f11cf64ed2ada9ab042904d8b9093a5581\",\r\n  \"selected_bindings\": 29\r\n}",
+      "stdout_sha256": "5f2905ea27de80c9b4e8630e69ea79454ee75a9bd1494b11bd3ea172d26a3d53"
+    },
+    {
+      "args": [
+        "RUN/1"
+      ],
+      "exit": 0,
+      "script": "product/tools/index.py",
+      "stdout": "0f1f3a3d62b5f5516c5dc996a11aa801f0a62f0eed81de47182368b629ff74ee",
+      "stdout_sha256": "e5a06931635c009544270e34f1a310bf1d4bdcc8ad497937da8ded77ef215b1e"
+    },
+    {
+      "args": [
+        "RUN/1/knowledge.json",
+        "WORK/product/knowledge/cases.json",
+        "--index",
+        "WORK/product",
+        "--report-sha256",
+        "989b91bffca9de261c4ba2aea28e58f11cf64ed2ada9ab042904d8b9093a5581"
+      ],
+      "exit": 0,
+      "script": "standard/tools/qualification/knowledge.py",
+      "stdout": "{\r\n  \"candidate\": {\r\n    \"approval\": null,\r\n    \"contract\": \"software-commons/1.0\",\r\n    \"dataset\": \"computing-concept-index\",\r\n    \"edition\": \"1.0.0\",\r\n    \"engine\": \"1.1.1\",\r\n    \"rules_edition\": \"1.0.0\",\r\n    \"rules_sha256\": \"b170300b61cea10731e28d8c4c4a9e43471408ff5354c215df84eec087ad256a\",\r\n    \"schema\": \"cci/sense\",\r\n    \"schema_edition\": \"1.0.0\",\r\n    \"schema_sha256\": \"630f3a466884352de614bc46171bae54d5fa15333227b0fdd2e14fccc9bebca6\",\r\n    \"sha256\": \"0f1f3a3d62b5f5516c5dc996a11aa801f0a62f0eed81de47182368b629ff74ee\",\r\n    \"source\": \"369cffdc3da86d27a8fbeefb907f4a280d7d5160\"\r\n  },\r\n  \"cases\": 48,\r\n  \"cases_sha256\": \"a43abecbee1d5ad61444591322952459eaa543d6eca85abc19177fd7ad5e30b9\",\r\n  \"interpreter\": \"1.1.1\",\r\n  \"published\": false,\r\n  \"report_sha256\": \"989b91bffca9de261c4ba2aea28e58f11cf64ed2ada9ab042904d8b9093a5581\",\r\n  \"selected_bindings\": 29\r\n}",
+      "stdout_sha256": "5f2905ea27de80c9b4e8630e69ea79454ee75a9bd1494b11bd3ea172d26a3d53"
+    }
+  ],
+  "sha256": {
+    "oracle.py": "58dd80ee501ef3753a24a0378a959ca0096109dc9702bc3f7f6486b140424e1a",
+    "product/knowledge/cases.json": "a43abecbee1d5ad61444591322952459eaa543d6eca85abc19177fd7ad5e30b9",
+    "product/knowledge/knowledge.json": "0f1f3a3d62b5f5516c5dc996a11aa801f0a62f0eed81de47182368b629ff74ee",
+    "product/research/brief.md": "c58c947f3ff25f764dc2b8e9435630dc78f52c8b2262947b06b7faadae4674cb",
+    "product/sces/adoption.json": "0cf561c0f1030e0d85587c6874f4fbfecf3bcfb534a3298d4a176dbcf4f45245",
+    "product/sces/publication.json": "6470eef8de94b6fa8d6a6069249bc2340ab8d54b484b66f827f9f2e5fe3f4feb",
+    "product/sces/releases/cci-v1-0/claims.json": "1429d11b1c1f8d303f093d21e698c50d97ec9321862ec7e8d0b7c87589ee4ce4",
+    "product/sces/releases/cci-v1-0/qualification.json": "989b91bffca9de261c4ba2aea28e58f11cf64ed2ada9ab042904d8b9093a5581",
+    "product/tools/index.py": "41e2b560bf5f86308b1e83cff83830c9e2291fbd3a77d88e5db10ce973f4b26e",
+    "product/tools/read.py": "646e562a463aa914a44b7e08c8bd15d17fc754fd765d3ef182f884df7180d22a",
+    "reproduction/check.py": "5bd156a9afd3f6b426f9f14573e8eedffbfd90f31ef4181fefc57bbbf7495d36",
+    "standard/knowledge/v1/schema.json": "ba4595425a61990a9eca639f45df3b01d77b8f029b1a18019f9fd604649397e5",
+    "standard/tools/qualification/knowledge.py": "40b336eb833a6e783f1fed557d040ab6cacf8037d17180f9b534c1f380a7b8da"
+  },
+  "standard_commit": "2db0a594e7dbc50c62659c9e306e9c2e3c48a0da",
+  "started_utc": "2026-12-29T06:35:50.950490+00:00"
+}

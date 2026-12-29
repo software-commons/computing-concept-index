@@ -17,7 +17,13 @@ class Governance(unittest.TestCase):
             self.assertTrue(predicate['targeted_review'])
             self.assertEqual(predicate['scope_dimensions'], ['edition', 'interpretation'])
 
-    def test_no_unreviewed_selection(self):
-        # Replace with pinned production qualification when a report exists.
-        self.assertFalse(Path('sces/publication.json').exists())
-        self.assertFalse(Path('knowledge/knowledge.json').exists())
+    def test_report_pin(self):
+        import hashlib
+        standard = '2db0a594e7dbc50c62659c9e306e9c2e3c48a0da'
+        selection = json.loads(Path('sces/publication.json').read_bytes())
+        report = Path('sces/releases') / selection['release'] / 'qualification.json'
+        workflow = Path('.github/workflows/knowledge-ci.yml').read_text()
+        self.assertEqual(workflow.count(standard), 2)
+        self.assertIn(hashlib.sha256(report.read_bytes()).hexdigest(), workflow)
+        self.assertEqual(json.loads(report.read_bytes())['claims'], selection['claims'])
+        self.assertFalse((Path('sces/advisories') / (selection['release'] + '.json')).exists())
