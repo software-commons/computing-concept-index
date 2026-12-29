@@ -2,9 +2,9 @@
 
 Computing Concept Index is intended to give recurring technical concepts precise, reusable meanings. It will make this knowledge independently usable by software researchers and practitioners, with the distinctions needed to interpret and compare it.
 
-## Version 1.0.0 release candidate
+## Version 1.0.1 release candidate
 
-The index distinguishes 57 senses across 28 questions and one additional specialization. Start with [the offline dataset](knowledge/knowledge.json), [operation examples](knowledge/cases.json) or [research findings](research/findings.md). Every example is bounded by the stated interpretation. The candidate has no publication approval.
+The index distinguishes 57 senses across 28 contrast questions, one specialization, one related pair and one prerequisite. Start with [the offline dataset](knowledge/knowledge.json), [operation examples](knowledge/cases.json) or [research findings](research/findings.md). Every example is bounded by the stated interpretation. The candidate has no publication approval.
 
 For example, search for **Scope**. Lexical scope concerns which binding a name can use. Visibility asks whether a declaration is hidden. Declaration scope describes the region before shadowing is applied. Choose interpretation q05 for the lexical sense. A returned closure can keep a variable alive even though the caller cannot use its name directly. See [the comparison](sces/records/claim/q05--1.json) and [independent challenge](sces/records/verification/review-q05--1.json).
 
@@ -19,8 +19,12 @@ python -B tools/read.py knowledge lookup '{"name":"Scope"}'
 python -B tools/read.py knowledge lookup '{"name":"Scope","sense":"q05"}'
 python -B tools/read.py knowledge compare '{"left":"Evaluation order","right":"Evaluation strategy"}'
 python -B tools/read.py knowledge specializes '{"id":"Concurrent pipeline"}'
+python -B tools/read.py knowledge lookup '{"name":"Concurrency","sense":"q29"}'
+python -B tools/read.py knowledge prerequisite '{"id":"Rebinding"}'
 python -B tools/read.py knowledge demo
 ```
+
+Schema 2.0.0 preserves all parents and claim-specific scopes. [Replay 1.0.0](docs/verification.md#historical-replay) to compare the earlier projection. Exact synonymy is still demonstrated only on synthetic fixtures.
 
 See [operations](docs/operations.md) for result states and [verification](docs/verification.md) for installation, builds, evidence, corrections and release controls.
 
@@ -28,7 +32,7 @@ See [operations](docs/operations.md) for result states and [verification](docs/v
 
 * The discovery frame and question-to-identity register live in research/. Each registry/candidates/ decision retains the opaque ID and provenance. The registry/coverage/current.json assessment has a dated copy under snapshots/.
 * Each registry/entities/ file represents one sense. Allocate a random lowercase UUID hex prefixed by `c-`. Use its first two hex digits as the permanent shard. Never relocate a sense on a spelling or category change. Each admitted record needs kind, state and exact claim revision and side bindings under schemas/domain/entity.json. The selected claim holds the label, aliases, definition, scope, example and relation. A new ID needs a fresh distinguishing case, reviewed dependencies and disposition.
-* Immutable sces/records/ revisions and sces/artifacts/ receipts support the selection in sces/publication.json. The frozen arrays and report live under sces/releases/cci-v1-0/. Trace a field through its evidence keys into the ledger and matching claim revision. Search and inverse links are derived. Add records independently, then refresh coverage and generate a new selection without adding interpreter code.
+* Immutable sces/records/ revisions and sces/artifacts/ receipts support the selection in sces/publication.json. The frozen arrays and report live under sces/releases/cci-v1-0-1/. Trace a field through its evidence keys into the ledger and matching claim revision. Search and inverse links are derived. Add records independently, then refresh coverage and generate a new selection without adding interpreter code.
 * A rename retains the ID and preserves old aliases in history. For a split, merge, replacement or retirement, retain the previous edition and record explicit qualified lineage to the new IDs. Never redirect a split to one successor automatically. Reject missing successors and cycles. The initial schema covers active identities. The [history reader](docs/history.md) derives retired IDs and ambiguous successor sets from ordered snapshots. The initial edition contains no actual retirements.
 * Software is under [Apache 2.0](LICENSE). Original documentation and data are under [CC BY 4.0](DATA-LICENSE). Credit Software Commons, Computing Concept Index, edition and revision, link the license and identify modifications. Publisher text is excluded. Each source retains its own terms. The shared interpretation schema is reproduced unchanged from software-commons/.github under Apache 2.0.
 

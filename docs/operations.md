@@ -1,19 +1,35 @@
-# Operation review and limits
+# Operations in candidate 1.0.1
 
-The target is the 1.0.0 candidate, domain schema 1.0.0, rule set 1.0.0, software-commons/1.0 and Commons Engine 1.1.1. The questions, population and reader pins are in research/brief.md. Use knowledge/cases.json as the independent expectation table. Each operation has one case in each of four categories. The pinned verifier compares the exact result or canonical digest and status, repeats with reversed input order and checks evidence traces. tests/test_index.py also reverses record order, challenges missing names, typed inputs, cycles, withdrawals, incompatible editions and tampered attachments.
+This projection uses domain schema 2.0.0, rules 1.1.0, the unchanged software-commons/1.0 contract and Commons Engine 1.1.1. The [frozen expectations](../research/follow-expectations.md) describe the initial behavior and adversarial cases. The [amendment](../research/follow-frame.md) extends resolution to all bindings. The [50 examples](../knowledge/cases.json) include four categories per operation and two additional checks for the shared concurrency identity.
 
-| Operation | Inputs and decision | Limits |
+| Operation | Decision | Limits |
 |---|---|---|
-| search | query substring over ID, label and aliases | All matches, including competing interpretations. No fuzzy matching. |
-| inspect | id or unique term, exact ID first | Ambiguous or missing inputs raise. The client lookup command returns candidate records with their own traces on ambiguity. |
-| resolve | case-folded term and primary sense key | Exact membership within that interpretation. Use the interpretation fact, not every evidence key. The helper folds the term. |
-| compare | left and right IDs or unique terms | Literal equality of the two definitions, interpretation keys, examples and recorded broader identities. A null comparison cannot establish equality. Inspect the direct relationship before drawing a conclusion. |
-| area | code K1 through K6 | Tests an editorial classification only. |
-| filter | parent ID | Tests an explicitly recorded specialization. Missing parents stay unknown. |
-| contrast | id | Direct discriminating witness in examples. No inference across a chain. |
-| specializes / narrower | id | From narrower to broader and its derived inverse. The q29 counterexample rejects exact synonymy. |
-| synonym / related / prerequisite | id | Direct-only, reserved for qualified edges. This edition has zero such edges. Positive nonempty paths are tested solely in memory. A label alias does not add a relation. |
+| search | Literal substring on IDs, labels and aliases | Includes competing meanings. |
+| inspect | Exact ID or unique case-folded term | Unknown or ambiguous names raise. Use client lookup for alternatives. |
+| resolve | Exact case-folded term or ID plus a claim key | Matches any selected binding. The client returns only the requested context for each match. |
+| compare | Literal equality on presentation key, definition, examples and parent set | No semantic equivalence verdict. A null comparison is unknown. Check scope and witness before comparing. |
+| area | Match an editorial code K1 through K6 | No inference about language conformance. |
+| filter | Test whether a parent ID belongs to the recorded direct parent set | Membership uses the complete ID. A missing set stays unresolved. A miss in a known set excludes only from this query. |
 
-All operation definitions and output formatting are local policy. Every projected fact resolves through its evidence list to the exact selected claim in the ledger. Each subject's registry binding identifies the left or right object within the claim value. The paired example, edition list and explicit inverse links come from the same claims and dependencies. A null broader field records an information gap. A raw get may expose historical values even if unresolved. Always honor status and trace. No external references, attachments, ranking, recommendation, synthesis or code adapters are required.
+## Direct traversal
 
-Of 48 case rows, some test absence or competing terms rather than a disputed claim. Exceptions cannot be represented in the pinned case envelope. No synthetic claims enter the 29 selected records. A valid result without an external approval remains unqualified or unresolved. The interpretation workflow checks production evidence separately from the shared example fixture.
+Each canonical assertion describes a left and right endpoint. Reverse links are derived from the same claim. Counts are directed, including inverse traversal. A traversal never follows an additional hop.
+
+| Operation | Left to right | Right to left | Admitted links |
+|---|---|---|---:|
+| contrast | contrast | contrast | 56 |
+| specializes | specializes | narrower | 1 |
+| narrower | Derived inverse only | From parent to child | 1 |
+| related | related | related | 2 |
+| prerequisite | Dependent to requirement | None | 1 |
+| synonym | synonym | synonym | 0 |
+
+The positive relatedness example connects mutation and aliasing for a shared mutable list. The prerequisite is the prior binding needed for rebinding in the same resolved namespace. It implies no teaching sequence. Synonym has an open acceptance item. No pair passed the bidirectional substitution test. Empty production lookups for this relation are absence checks. Only controlled source fixtures exercise nonempty synonymy.
+
+## Reading evidence without losing scope
+
+Under schema 2.0.0, broader changes from a nullable scalar to a sorted list of IDs or null. Each specializes link carries its own exact supporting keys. The broader fact carries only parent evidence when parents exist. Interpretation is a presentation key, preferring a contrast. Interpretations lists the complete set of binding keys. Use the latter for resolution. In the common contract, bindings is a list of canonical JSON strings. Decode each string to recover the claim revision, side, scope, assumptions, exclusions, witness, relation, other identity and source and dependency revisions. The relation in that context describes the original assertion. A right endpoint does not automatically acquire the same outgoing relation.
+
+Only common conditions and limits appear in the summary fields. An empty intersection grants no permissions. Examples and editions are summaries, so consult the binding for attribution. For instance q19 and q29 resolve to one concurrency identity. Only q19 supplies the comparison with parallelism. Only q29 supplies the pipeline specialization. Neither licenses synonymy.
+
+The reader preserves unqualified, unresolved and conflicting states. Always inspect status and trace before relying on values. The operation definitions themselves are editorial policy. There is no external integration, ranking, synthesis or program execution. Exceptions and synthetic challenges are covered separately in [source tests](../tests/test_relations.py). No synthetic fact enters the selection.
