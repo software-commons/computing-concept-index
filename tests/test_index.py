@@ -60,7 +60,7 @@ class IndexTest(unittest.TestCase):
         with self.assertRaises(DataError):
             open_edition(PACKAGE, '2.0.0')
         with self.assertRaises(DataError):
-            open_edition(PACKAGE, '1.0.0', '0' * 64)
+            open_edition(PACKAGE, '1.0.1', '0' * 64)
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)
             doc = read(PACKAGE)
@@ -113,7 +113,7 @@ class IndexTest(unittest.TestCase):
         new = copy.deepcopy(row)
         new.update(id='synthetic', label='Bounded test pipeline', aliases=['Test pipe'])
         new['facts']['keys']['value'] = ['synthetic', 'bounded test pipeline', 'test pipe']
-        new['facts']['broader']['value'] = row['id']
+        new['facts']['broader']['value'] = [row['id']]
         new['links'] = [dict(id=row['id'], evidence=['protocol'], relation=kind)
                         for kind in ['specializes', 'related', 'prerequisite']]
         updated['records'].append(new)
@@ -158,6 +158,6 @@ class IndexTest(unittest.TestCase):
             Approval(receipt, expected_sha256=digest(receipt))
         historical = Approval(receipt, expected_sha256=digest(receipt), replay_at='2020-01-02T00:00:00Z')
         self.assertIsNotNone(Engine(doc, approval=historical).identity['approval']['replay_at'])
-        doc['edition'] = '1.0.1'
+        doc['edition'] = '1.0.2'
         with self.assertRaises(DataError):
             Engine(doc, approval=historical)
