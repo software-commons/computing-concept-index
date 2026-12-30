@@ -24,6 +24,8 @@ python -B tools/read.py knowledge prerequisite '{"id":"Rebinding"}'
 python -B tools/read.py knowledge demo
 ```
 
+Pass inputs as a JSON object. For a general lookup, omit `sense`. To narrow the result, supply a nonblank string such as `"q29"`. An explicit `null` is an error. Both `describe` and `demo` take no inputs, so omit the object or pass `{}`.
+
 Schema 2.0.0 preserves all parents and claim-specific scopes. [Replay 1.0.0](docs/verification.md#historical-replay) to compare the earlier projection. Exact synonymy is still demonstrated only on synthetic fixtures.
 
 See [operations](docs/operations.md) for result states and [verification](docs/verification.md) for installation, builds, evidence, corrections and release controls.

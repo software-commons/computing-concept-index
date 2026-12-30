@@ -66,6 +66,12 @@ def main():
     try:
         reader = open_edition(args.package, args.edition, args.sha256)
         inputs = parse(args.inputs.encode())
+        if not isinstance(inputs, dict):
+            raise DataError('inputs must be a JSON object')
+        if args.operation in ('describe', 'demo') and inputs:
+            raise DataError(f'{args.operation} takes no inputs')
+        if args.operation == 'lookup' and 'sense' in inputs and inputs['sense'] is None:
+            raise DataError('lookup sense must be a nonblank string')
         if args.operation == 'describe':
             result = reader.describe()
         elif args.operation == 'demo':

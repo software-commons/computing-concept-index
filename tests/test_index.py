@@ -1,5 +1,8 @@
 import copy
 import hashlib
+import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -79,6 +82,33 @@ class IndexTest(unittest.TestCase):
                 with self.subTest(sense=invalid), self.assertRaisesRegex(DataError, 'lookup sense'):
                     resolve(self.engine, 'Concurrency', invalid)
         self.assertEqual(resolve(self.engine, 'Concurrency', 'unknown-sense')['value']['matched'], [])
+
+    def test_cli_rejects_ignored_inputs(self):
+        for operation, inputs, message in [
+            ('lookup', {'name': 'Concurrency', 'sense': None}, 'lookup sense'),
+            ('describe', {'term': 'Scope'}, 'takes no inputs'),
+            ('demo', {'name': 'Scope'}, 'takes no inputs'),
+            ('demo', None, 'JSON object'),
+            ('describe', [], 'JSON object'),
+        ]:
+            with self.subTest(operation=operation, inputs=inputs):
+                result = subprocess.run(
+                    [sys.executable, '-B', '-X', 'utf8', 'tools/read.py', 'knowledge', operation, json.dumps(inputs)],
+                    cwd=ROOT, text=True, encoding='utf-8', capture_output=True, timeout=30)
+                self.assertEqual(result.returncode, 2)
+                self.assertEqual(result.stdout, '')
+                self.assertIn(message, result.stderr)
+
+    def test_cli_lookup_scope(self):
+        for inputs, expected in [
+            ({'name': 'Concurrency'}, resolve(self.engine, 'Concurrency')),
+            ({'name': 'Concurrency', 'sense': 'q29'}, resolve(self.engine, 'Concurrency', 'q29')),
+        ]:
+            with self.subTest(inputs=inputs):
+                result = subprocess.run(
+                    [sys.executable, '-B', '-X', 'utf8', 'tools/read.py', 'knowledge', 'lookup', json.dumps(inputs)],
+                    cwd=ROOT, text=True, encoding='utf-8', capture_output=True, timeout=30, check=True)
+                self.assertEqual(json.loads(result.stdout), expected)
 
     def test_reader(self):
         before = PACKAGE.read_bytes()
