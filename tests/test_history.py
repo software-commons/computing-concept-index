@@ -1,9 +1,11 @@
 """Historical replay on actual evidence and isolated synthetic transitions."""
 from hashlib import sha256
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
 from commons_engine import encode
-from tools.history import replay, transition
+from tools.history import replay, snapshot, transition
 from tools.index import ROOT, read
 
 
@@ -20,12 +22,19 @@ def change(kind, before, after):
     return claim('event-' + kind, 'lineage', change=kind, before=before, after=after)
 
 
+def pinned(root):
+    release = read(root / 'sces/publication.json')['release']
+    path = root / 'sces/releases' / release / 'qualification.json'
+    return path, sha256(path.read_bytes()).hexdigest()
+
+
 class HistoryTest(unittest.TestCase):
     def test_actual_snapshot(self):
-        release = read(ROOT / 'sces/publication.json')['release']
-        path = ROOT / 'sces/releases' / release / 'qualification.json'
-        digest = sha256(path.read_bytes()).hexdigest()
+        path, digest = pinned(ROOT)
         original = {p: p.read_bytes() for p in (ROOT / 'registry').rglob('*.json')}
+        edition, claims = snapshot(path, digest)
+        self.assertEqual(edition, read(path)['dataset_version'])
+        self.assertEqual(claims, [row['claim'] for row in read(path.with_name('claims.json'))])
         view = replay([(path, digest)])
         records = read(ROOT / 'knowledge/knowledge.json')['records']
         self.assertEqual(set(view), {r['id'] for r in records})
@@ -40,6 +49,50 @@ class HistoryTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'duplicate edition'):
             replay([(path, digest)] * 2)
         self.assertEqual(original, {p: p.read_bytes() for p in original})
+
+    def test_archived_and_current_order(self):
+        archived = pinned(ROOT / 'history/1.0.0')
+        current = pinned(ROOT)
+        self.assertEqual(replay([archived, current]), replay([current]))
+        with self.assertRaisesRegex(ValueError, 'chronological'):
+            replay([current, archived])
+
+    def variant(self, **fields):
+        # Exercise replay with a freshly hashed local copy, outside the registry.
+        path, _ = pinned(ROOT)
+        report = read(path)
+        report.pop('previous_report', None)
+        report.update(dataset_version='0', **fields)
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        copy = Path(temp.name) / 'qualification.json'
+        copy.with_name('claims.json').write_bytes(path.with_name('claims.json').read_bytes())
+        copy.write_bytes(encode(report))
+        return copy, sha256(copy.read_bytes()).hexdigest()
+
+    def test_evaluation_time(self):
+        for stamp in [None, 0, '2026-2-01T12:00:00Z', '2026-02-29T12:00:00Z',
+                      '2026-12-29T12:00:00.1Z', '2026-12-29T12:00:00+00:00']:
+            with self.subTest(stamp=stamp), self.assertRaisesRegex(ValueError, 'evaluated_at'):
+                replay([self.variant(evaluated_at=stamp)])
+
+    def test_predecessor_and_same_second(self):
+        archived = pinned(ROOT / 'history/1.0.0')
+        first = read(archived[0])
+        link = dict(path=f"sces/releases/{first['release']}/qualification.json", sha256=archived[1])
+        tied = self.variant(evaluated_at=first['evaluated_at'], previous_report=link)
+        self.assertEqual(replay([archived, tied]), replay([tied]))
+        earlier = self.variant(evaluated_at='2026-12-29T06:31:47Z', previous_report=link)
+        unlinked = self.variant(evaluated_at=first['evaluated_at'])
+        for other in [earlier, unlinked]:
+            with self.subTest(other=other), self.assertRaisesRegex(ValueError, 'chronological'):
+                replay([archived, other])
+        with self.subTest(order='forward link'), self.assertRaisesRegex(ValueError, 'previous_report'):
+            replay([earlier, archived])
+        for bad in [None, dict(link, path='sces/releases/other/qualification.json'),
+                    dict(link, sha256='0' * 64)]:
+            with self.subTest(link=bad), self.assertRaisesRegex(ValueError, 'previous_report'):
+                replay([archived, self.variant(previous_report=bad)])
 
     def test_synthetic_lifecycle(self):
         first = transition({}, '1', [active('a', 'Initial')])
