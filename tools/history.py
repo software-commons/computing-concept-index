@@ -1,5 +1,6 @@
 """Read-only lineage over ordered, independently pinned SCES release reports."""
 import argparse
+from datetime import datetime
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -18,7 +19,7 @@ def checked(path, digest):
     return parse(raw)
 
 
-def snapshot(path, digest):
+def _load_snapshot(path, digest):
     report = checked(path, digest)
     require(report['repository'] == 'software-commons/computing-concept-index'
             and report['dataset'] == 'computing-concept-index'
@@ -27,6 +28,13 @@ def snapshot(path, digest):
             'incompatible report')
     require(report['policy_sha256'] == '14da3f31f697ab828d4a4560f060dbe511861020db54bea7bc531e20ea0855ce',
             'unexpected evidence policy')
+    stamp = report.get('evaluated_at')
+    try:
+        instant = datetime.strptime(stamp, '%Y-%m-%dT%H:%M:%SZ')
+    except (TypeError, ValueError) as exc:
+        raise ValueError('invalid evaluated_at') from exc
+    # strptime accepts unpadded fields. Only canonical UTC seconds sort by time.
+    require(stamp == instant.isoformat() + 'Z', 'invalid evaluated_at')
     require(len(report['artifacts']) == 1, 'unexpected evidence layout')
     artifact = report['artifacts'][0]
     require(artifact['path'] == f"sces/releases/{report['release']}/claims.json",
@@ -36,6 +44,11 @@ def snapshot(path, digest):
     refs = [dict(kind=c['kind'], id=c['id'], revision=c['revision']) for c in claims]
     require(refs == report['claims'] and len({c['id'] for c in claims}) == len(claims)
             and len(claims) == report['coverage']['selected'], 'selection mismatch')
+    return report, claims
+
+
+def snapshot(path, digest):
+    report, claims = _load_snapshot(path, digest)
     return report['dataset_version'], claims
 
 
@@ -101,9 +114,23 @@ def transition(previous, edition, claims):
 
 def replay(reports):
     state, editions = {}, set()
+    previous = previous_time = outside = None
     for path, digest in reports:
-        edition, claims = snapshot(path, digest)
+        report, claims = _load_snapshot(path, digest)
+        edition = report['dataset_version']
         require(edition not in editions, 'duplicate edition')
+        stamp = report['evaluated_at']
+        if previous is None:
+            outside = report.get('previous_report')
+        else:
+            linked = 'previous_report' in report
+            if linked:
+                require(report['previous_report'] == previous, 'previous_report mismatch')
+            require(stamp > previous_time or (stamp == previous_time and linked),
+                    'reports must be in chronological order')
+        previous = dict(path=f"sces/releases/{report['release']}/qualification.json", sha256=digest)
+        require(previous != outside, 'previous_report points forward')
+        previous_time = stamp
         editions.add(edition)
         state = transition(state, edition, claims)
     return state
