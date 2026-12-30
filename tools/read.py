@@ -15,6 +15,10 @@ def open_edition(path, edition, digest=None):
 
 
 def resolve(engine, name, sense=None):
+    if not isinstance(name, str) or not name.strip():
+        raise DataError('lookup name must be a nonblank string')
+    if sense is not None and (not isinstance(sense, str) or not sense.strip()):
+        raise DataError('lookup sense must be a nonblank string')
     if sense is not None:
         result = engine.run('resolve', term=name.casefold(), sense=sense)
         # Only surface contexts actually selected by the interpreter.

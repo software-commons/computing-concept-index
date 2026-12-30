@@ -70,6 +70,16 @@ class IndexTest(unittest.TestCase):
             with self.assertRaisesRegex(DataError, 'digest mismatch'):
                 Engine.open(folder)
 
+    def test_lookup_inputs(self):
+        for invalid in (None, False, 1, [], {}, '', '  '):
+            for sense in (None, 'q29'):
+                with self.subTest(name=invalid, sense=sense), self.assertRaisesRegex(DataError, 'lookup name'):
+                    resolve(self.engine, invalid, sense)
+            if invalid is not None:
+                with self.subTest(sense=invalid), self.assertRaisesRegex(DataError, 'lookup sense'):
+                    resolve(self.engine, 'Concurrency', invalid)
+        self.assertEqual(resolve(self.engine, 'Concurrency', 'unknown-sense')['value']['matched'], [])
+
     def test_reader(self):
         before = PACKAGE.read_bytes()
         self.assertEqual(len(resolve(self.engine, 'Scope')['alternatives']), 3)
