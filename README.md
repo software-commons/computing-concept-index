@@ -30,6 +30,8 @@ Schema 2.0.0 preserves all parents and claim-specific scopes. [Replay 1.0.0](doc
 
 See [operations](docs/operations.md) for result states and [verification](docs/verification.md) for installation, builds, evidence, corrections and release controls.
 
+Before proposing a correction, [inspect its impact offline](docs/impact.md). Compare revised contrasts with the frozen selection and see which senses, cases and evidence references would change.
+
 ### Layout and extension
 
 * The discovery frame and question-to-identity register live in research/. Each registry/candidates/ decision retains the opaque ID and provenance. The registry/coverage/current.json assessment has a dated copy under snapshots/.
