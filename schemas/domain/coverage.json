@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCI-1 initial and follow-up discovery assessments",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "campaign", "date", "claims", "questions", "additional_specializations",
+    "identities", "exclusions", "limits"
+  ],
+  "properties": {
+    "campaign": {"const": "CCI-1"},
+    "date": {"const": "2026-12-29"},
+    "claims": {
+      "type": "array", "uniqueItems": true,
+      "items": {"type": "string", "maxLength": 3, "pattern": "^q(0[1-9]|[12][0-9]|3[01])$"}
+    },
+    "questions": {"$ref": "#/$defs/count"},
+    "additional_specializations": {"$ref": "#/$defs/count"},
+    "identities": {"$ref": "#/$defs/count"},
+    "exclusions": {"$ref": "#/$defs/notes"},
+    "limits": {"$ref": "#/$defs/notes"},
+    "relation_questions": {"$ref": "#/$defs/count"},
+    "admitted_new_relations": {"$ref": "#/$defs/count"},
+    "unresolved": {"$ref": "#/$defs/notes"},
+    "directed_edges": {
+      "type": "object",
+      "required": ["contrast", "specializes", "narrower", "related", "prerequisite", "synonym"],
+      "additionalProperties": false,
+      "properties": {
+        "contrast": {"$ref": "#/$defs/count"},
+        "specializes": {"$ref": "#/$defs/count"},
+        "narrower": {"$ref": "#/$defs/count"},
+        "related": {"$ref": "#/$defs/count"},
+        "prerequisite": {"$ref": "#/$defs/count"},
+        "synonym": {"$ref": "#/$defs/count"}
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "claims": {"minItems": 29, "maxItems": 29, "items": {"not": {"enum": ["q30", "q31"]}}},
+        "relation_questions": false, "admitted_new_relations": false,
+        "unresolved": false, "directed_edges": false
+      }
+    },
+    {
+      "properties": {"claims": {"minItems": 31, "maxItems": 31}},
+      "required": ["relation_questions", "admitted_new_relations", "unresolved", "directed_edges"]
+    }
+  ],
+  "$defs": {
+    "count": {"type": "integer", "minimum": 0},
+    "notes": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {"type": "string", "pattern": "\\S"}
+    }
+  }
+}
